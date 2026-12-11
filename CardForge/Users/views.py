@@ -14,7 +14,7 @@ def login_usuario(request):
         user = authenticate(request, username=username, password=password)
         if user is not None:
             login(request, user)
-            return redirect('show_cards')
+            return redirect('profile')
         else:
             return render(request, "login.html", {"error": "Credenciales incorrectas."})
     return render(request, "login.html")
@@ -38,3 +38,4 @@ def registro(request):
 def logout_usuario(request):
     logout(request)
     return redirect('login')
+

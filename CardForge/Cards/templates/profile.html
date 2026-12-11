@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    {% if cards %}
+        <h3>Tarjetas de {{ user.username }}</h3>
+        <p>Repasa tus tarjetas de vocabulario:</p>
+        <div class="visor-contenedor">
+            <button type="button" class="btn-nav" onclick="cambiarTarjeta(-1)">&#10094;</button>
+
+            <div class="cuadrado-tarjeta" onclick="voltearTarjeta()">
+                {% for card in cards %}
+                    <div class="tarjeta-item {% if forloop.first %}activa{% endif %}">
+                        <p class="cara-frente">{{ card.text }}</p>
+                        <p class="cara-reverso">{{ card.translation }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <button type="button" class="btn-nav" onclick="cambiarTarjeta(1)">&#10095;</button>
+        </div>
+
+        <p class="contador">
+            Tarjeta <span id="indice-actual">1</span> de {{ cards|length }} (haz clic en la tarjeta para ver la traducción)
+        </p>
+
+    {% else %}
+        <p>No tienes tarjetas aún.</p>
+    {% endif %}
+    <a href="{% url 'add_card' %}">Añadir nueva tarjeta</a>
+    <style>
+        .visor-contenedor {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .cuadrado-tarjeta {
+            width: 300px;
+            height: 300px;
+            border: 2px solid #333;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            background-color: #f9f9f9;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .tarjeta-item {
+            display: none;
+            width: 100%;
+            word-wrap: break-word;
+            font-size: 1.3rem;
+        }
+
+        .tarjeta-item.activa {
+            display: block;
+        }
+
+        /* Muestra por defecto el texto original y oculta la traducción */
+        .tarjeta-item .cara-reverso {
+            display: none;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        /* Al añadir la clase 'volteada', invierte lo que se muestra */
+        .tarjeta-item.volteada .cara-frente {
+            display: none;
+        }
+
+        .tarjeta-item.volteada .cara-reverso {
+            display: block;
+        }
+
+        .btn-nav {
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .btn-nav:hover {
+            background-color: #555;
+        }
+
+        .contador {
+            text-align: center;
+            margin-top: 10px;
+            color: #666;
+        }
+    </style>
+
+    <script>
+        let indiceActual = 0;
+        const tarjetas = document.querySelectorAll('.tarjeta-item');
+        const spanIndice = document.getElementById('indice-actual');
+
+        function voltearTarjeta() {
+            if (tarjetas.length === 0) return;
+            tarjetas[indiceActual].classList.toggle('volteada');
+        }
+
+        function cambiarTarjeta(direccion) {
+            if (tarjetas.length === 0) return;
+
+            // Oculta la tarjeta actual y reinicia su estado (vuelve al anverso)
+            tarjetas[indiceActual].classList.remove('activa', 'volteada');
+
+            // Calcula el nuevo índice de forma cíclica
+            indiceActual = (indiceActual + direccion + tarjetas.length) % tarjetas.length;
+
+            // Muestra la nueva tarjeta y actualiza el contador
+            tarjetas[indiceActual].classList.add('activa');
+            spanIndice.textContent = indiceActual + 1;
+        }
+    </script>
+{% endblock %}

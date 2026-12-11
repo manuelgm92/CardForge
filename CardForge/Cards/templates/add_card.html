@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Registro de Tarjetas</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label for="text">Texto:</label>
+    <input type="text" name="text" id="text" required><br>
+    <label for="translation">Traducción:</label>
+    <input type="text" name="translation" id="translation" required><br>
+    <button type="submit" formaction="{% url 'add_card' %}">Añadir tarjeta</button>
+</form>
+<a href="{% url 'profile' %}">Volver al perfil</a>
+{% endblock %}
