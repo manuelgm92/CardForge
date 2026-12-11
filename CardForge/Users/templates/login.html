@@ -8,6 +8,9 @@
     <label for="password">Contraseña:</label>
     <input type="password" name="password" id="password"><br>
     <button type="submit" formaction="{% url 'login' %}">Iniciar sesión</button>
-    <button type="submit" formaction="{% url 'registro' %}">Registrarse</button>
+    <!-- <button type="submit" formaction="{% url 'registro' %}">Crear una cuenta</button> -->
+    <nav class="acciones">
+    <a href="{% url 'registro' %}" class="boton boton-secundario">Crear una cuenta</a>
+</nav>
 </form>
 {% endblock %}

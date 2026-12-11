@@ -1,0 +1,226 @@
+:root {
+    --fondo: #f2f5f2;           /* Verde niebla muy claro */
+    --superficie: #ffffff;      /* Blanco puro */
+    --texto: #233329;           /* Verde bosque oscuro */
+    --texto-suave: #5c7063;     /* Salvia apagado */
+    --primario: #5a826c;        /* Verde salvia medio */
+    --primario-oscuro: #436351; /* Salvia oscuro para :hover */
+    --borde: #d3ded7;           /* Menta grisáceo */
+    --margen-ficha: #df927d;    /* Terracota / salmón pastel */
+}
+
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px 16px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    color: var(--texto);
+    background: var(--fondo);
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+    color: var(--primario);
+}
+
+hr {
+    max-width: 480px;
+    margin: 12px auto 24px;
+    border: 0;
+    border-top: 2px solid var(--margen-ficha);
+}
+
+main {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+a {
+    color: var(--primario-oscuro);
+}
+
+/* Formularios */
+form {
+    padding: 24px;
+    text-align: left;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+
+form br {
+    display: none; /* el espaciado lo controla el CSS */
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 10px;
+    font: inherit;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+}
+
+/* Botones */
+button {
+    width: 100%;
+    padding: 10px 16px;
+    font: inherit;
+    color: white;
+    background: var(--primario);
+    border: 2px solid var(--primario);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--primario-oscuro);
+}
+
+/* El segundo botón de un formulario es secundario */
+button + button {
+    margin-top: 8px;
+    color: var(--primario);
+    background: transparent;
+}
+
+button + button:hover {
+    color: white;
+}
+
+/* Indica dónde está el foco al navegar con teclado */
+a:focus-visible,
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--margen-ficha);
+    outline-offset: 2px;
+}
+
+/* Visor de tarjetas (profile.html) */
+.visor-contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cuadrado-tarjeta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 300px;
+    height: 300px;
+    padding: 20px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-top: 6px solid var(--margen-ficha); /* guiño a una ficha de papel */
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tarjeta-item {
+    display: none;
+    width: 100%;
+    overflow-wrap: break-word;
+    font-size: 1.5rem;
+}
+
+.tarjeta-item.activa {
+    display: block;
+}
+
+.tarjeta-item .cara-reverso {
+    display: none;
+    color: var(--primario);
+    font-weight: bold;
+}
+
+.tarjeta-item.volteada .cara-frente {
+    display: none;
+}
+
+.tarjeta-item.volteada .cara-reverso {
+    display: block;
+}
+
+.btn-nav {
+    flex-shrink: 0; /* evita que se deforme en móvil */
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.contador {
+    color: var(--texto-suave);
+}
+
+/* Botones: <button> y enlaces con clase .boton comparten estilo */
+button,
+.boton {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    font: inherit;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    background: var(--primario);
+    border: 2px solid var(--primario);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover,
+.boton:hover {
+    color: white;
+    background: var(--primario-oscuro);
+    border-color: var(--primario-oscuro);
+}
+
+/* Variante secundaria: solo contorno */
+.boton-secundario,
+button + button {
+    color: var(--primario-oscuro);
+    background: transparent;
+}
+
+.boton-secundario:hover,
+button + button:hover {
+    color: white;
+    background: var(--primario-oscuro);
+}
+
+button + button {
+    margin-top: 8px;
+}
+
+/* Contenedor de botones de acción apilados */
+.acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* El formulario de "Cerrar sesión" no debe parecer una tarjeta */
+.form-accion {
+    padding: 0;
+    background: none;
+    border: 0;
+}

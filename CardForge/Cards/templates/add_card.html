@@ -10,5 +10,8 @@
     <input type="text" name="translation" id="translation" required><br>
     <button type="submit" formaction="{% url 'add_card' %}">Añadir tarjeta</button>
 </form>
-<a href="{% url 'profile' %}">Volver al perfil</a>
+<!-- <a href="{% url 'profile' %}">Volver al perfil</a> -->
+<nav class="acciones">
+    <a href="{% url 'profile' %}" class="boton boton-secundario">Volver al perfil</a>
+</nav>
 {% endblock %}

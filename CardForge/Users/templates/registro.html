@@ -10,7 +10,10 @@
     <label for="password_confirm">Confirmar Contraseña:</label>
     <input type="password" name="password_confirm" id="password_confirm" required><br>
     <button type="submit" formaction="{% url 'registro' %}">Registrarse</button>
-    
+    <nav class="acciones">
+    <a href="{% url 'inicio' %}" class="boton boton-secundario">Volver al inicio</a>
+    </nav>
 </form>
-<a href="{% url 'inicio' %}">Volver al inicio</a>
+<br>
+<!-- <a href="{% url 'inicio' %}">Volver al inicio</a> -->
 {% endblock %}
