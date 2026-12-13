@@ -11,6 +11,10 @@
 <body>
     <h1>CardForge</h1>
     <hr>
+    
+    {% for message in messages %}
+    <p class="{{ message.tags }}">{{ message }}</p>
+    {% endfor %}
 
     <main>
         {% block content %}

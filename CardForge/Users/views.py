@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
+from .forms import FormRegistro
+from django.contrib import messages
 # Create your views here.
 
 
@@ -9,9 +10,15 @@ def inicio(request):
 
 def login_usuario(request):
     if request.method == "POST":
-        username = request.POST.get("username")
-        password = request.POST.get("password")
+        username = request.POST.get("username", "").strip()
+        password = request.POST.get("password", "")
+        
+        if not username or not password:
+            return render(request, "login.html", {"error": "Por favor, complete todos los campos."})
+        
         user = authenticate(request, username=username, password=password)
+        
+            
         if user is not None:
             login(request, user)
             return redirect('profile')
@@ -21,19 +28,15 @@ def login_usuario(request):
 
 def registro(request):
     if request.method== "POST":
-        username = request.POST.get("username")
-        password = request.POST.get("password")
-        confirm_password = request.POST.get("confirm_password")
-
-        if password == confirm_password:
-            if not User.objects.filter(username=username).exists():
-                User.objects.create_user(username=username, password=password)
-                return redirect('login')
-            else:
-                return render(request, "registro.html", {"error": "El usuario ya existe."})
-        else:
-            return render(request, "registro.html", {"error": "Las contraseñas no coinciden."})
-    return render(request, "registro.html")
+        formulario = FormRegistro(request.POST)
+        if formulario.is_valid():
+            formulario.save()
+            messages.success(request, "Cuenta creada. Ya puedes iniciar sesión.")
+            return redirect('login')
+    else:
+        formulario = FormRegistro()  # formulario vacío en GET
+        
+    return render(request, "registro.html", {"formulario": formulario})
 
 def logout_usuario(request):
     logout(request)
