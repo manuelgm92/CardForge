@@ -13,10 +13,26 @@
                     <div class="tarjeta-item {% if forloop.first %}activa{% endif %}">
                         <p class="cara-frente">{{ card.text }}</p>
                         <p class="cara-reverso">{{ card.translation }}</p>
+                        {# stopPropagation evita que la tarjeta se voltee al pulsar un icono #}
+                        <div class="acciones-tarjeta" onclick="event.stopPropagation()">
+                            <a href="{% url 'editar_tarjeta' card.id %}" class="btn-icono"
+                            title="Editar" aria-label="Editar">✏️</a>
+
+                            <!-- <form method="post" action="{% url 'borrar_tarjeta' card.id %}" class="form-accion"
+                                onsubmit="return confirm('¿Borrar esta tarjeta?')">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-icono" title="Borrar" aria-label="Borrar">🗑️</button>
+                            </form> -->
+                            {# data-* guarda datos en el elemento para leerlos desde JavaScript #}
+                            <button type="button" class="btn-icono" title="Borrar" aria-label="Borrar"
+                                    data-url="{% url 'borrar_tarjeta' card.id %}"
+                                    data-texto="{{ card.text }}"
+                                    onclick="abrirDialogoBorrar(this)">🗑️</button>
+                        </div>
                     </div>
                 {% endfor %}
-            </div>
 
+            </div>
             <button type="button" class="btn-nav" onclick="cambiarTarjeta(1)">&#10095;</button>
         </div>
 
@@ -37,6 +53,30 @@
             <button type="submit" class="boton-secundario">Cerrar sesión</button>
         </form>
     </nav>
+
+    <br>
+
+    <details>
+        <summary class="boton">Importar tarjetas</summary>
+
+        <form method="post" action="{% url 'importar_tarjetas' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label for="archivo">Archivo CSV (palabra;traducción):</label>
+            <input type="file" name="archivo" id="archivo" accept=".csv" required>
+            <button type="submit">Subir archivo</button>
+        </form>
+    </details>
+
+    <dialog id="dialogo-borrar" class="dialogo">
+        <p>¿Borrar la tarjeta <strong id="texto-borrar"></strong>?</p>
+
+        <form method="post" id="form-borrar" class="form-accion acciones">
+            {% csrf_token %}
+            <button type="button" class="boton-secundario"
+                    onclick="this.closest('dialog').close()">Cancelar</button>
+            <button type="submit" class="btn-peligro">Borrar</button>
+        </form>
+    </dialog>
 
     <script>
         let indiceActual = 0;
@@ -60,6 +100,33 @@
             // Muestra la nueva tarjeta y actualiza el contador
             tarjetas[indiceActual].classList.add('activa');
             spanIndice.textContent = indiceActual + 1;
+        }
+
+        function borrarTarjeta() {
+            if (tarjetas.length === 0) return;
+
+            const tarjetaAEliminar = tarjetas[indiceActual];
+            tarjetaAEliminar.remove();
+
+            // Actualiza el índice actual si es necesario
+            if (indiceActual >= tarjetas.length) {
+                indiceActual = tarjetas.length - 1;
+            }
+
+            // Muestra la nueva tarjeta y actualiza el contador
+            if (tarjetas.length > 0) {
+                tarjetas[indiceActual].classList.add('activa');
+                spanIndice.textContent = indiceActual + 1;
+            } else {
+                spanIndice.textContent = '0';
+            }
+        }
+        function abrirDialogoBorrar(boton) {
+            // El formulario enviará a la URL de la tarjeta elegida
+            document.getElementById('form-borrar').action = boton.dataset.url;
+            // textContent inserta texto plano, así evitamos inyectar HTML (XSS)
+            document.getElementById('texto-borrar').textContent = boton.dataset.texto;
+            document.getElementById('dialogo-borrar').showModal();
         }
     </script>
 {% endblock %}

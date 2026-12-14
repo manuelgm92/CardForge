@@ -2,15 +2,25 @@
 {% block content %}
 <h2>Registro de Tarjetas</h2>
 
+{{ formulario.non_field_errors }}
+{% for campo in formulario %}
+    {% for error in campo.errors %}
+        <p class="error" role="alert">{{ campo.label }}: {{ error }}</p>
+    {% endfor %}
+{% endfor %}
+
 <form method="POST">
     {% csrf_token %}
     <label for="text">Texto:</label>
-    <input type="text" name="text" id="text" required><br>
+    <input type="text" name="text" id="text"
+       value="{{ formulario.text.value|default:'' }}" required><br>
+
     <label for="translation">Traducción:</label>
-    <input type="text" name="translation" id="translation" required><br>
+    <input type="text" name="translation" id="translation"
+        value="{{ formulario.translation.value|default:'' }}" required><br>
     <button type="submit" formaction="{% url 'add_card' %}">Añadir tarjeta</button>
 </form>
-<!-- <a href="{% url 'profile' %}">Volver al perfil</a> -->
+
 <nav class="acciones">
     <a href="{% url 'profile' %}" class="boton boton-secundario">Volver al perfil</a>
 </nav>

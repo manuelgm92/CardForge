@@ -224,3 +224,59 @@ button + button {
     background: none;
     border: 0;
 }
+
+.cuadrado-tarjeta {
+    position: relative; /* referencia para colocar los iconos */
+}
+
+.acciones-tarjeta {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 4px;
+}
+
+.acciones-tarjeta .btn-icono {
+    display: block;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 1.1rem;
+    line-height: 32px;
+    text-align: center;
+    text-decoration: none;
+    background: transparent;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+}
+
+.acciones-tarjeta .btn-icono:hover {
+    background: var(--fondo);
+}
+
+.dialogo {
+    width: min(320px, 90vw);
+    padding: 24px;
+    color: var(--texto);
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-top: 6px solid var(--margen-ficha);
+    border-radius: 8px;
+}
+
+/* Oscurece el fondo mientras el diálogo está abierto */
+.dialogo::backdrop {
+    background: rgb(35 51 41 / 50%);
+}
+
+.btn-peligro {
+    color: white;
+    background: #a94f3b;
+    border-color: #a94f3b;
+}
+
+.btn-peligro:hover {
+    background: #8a3f2f;
+    border-color: #8a3f2f;
+}
