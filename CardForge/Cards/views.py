@@ -25,7 +25,9 @@ def add_card(request):
 
             messages.success(request, "Tarjeta añadida.")
             return redirect('profile')
-       
+    else:
+        formulario = FormTarjeta()
+            
     return render(request, "add_card.html", {"formulario": formulario})
 
 @login_required
